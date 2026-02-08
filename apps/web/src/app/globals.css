@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --app-shell: #04070f;
+  --app-ink: #e8efff;
+  --app-muted: #a4b2d6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--app-shell);
+  color: var(--app-ink);
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+}
+
+.font-display {
+  font-family: "Sora", "Avenir Next", "Segoe UI", sans-serif;
+}
+
+.bg-app-shell {
+  background-color: var(--app-shell);
+}
+
+.text-app-ink {
+  color: var(--app-ink);
+}
+
+.text-app-muted {
+  color: var(--app-muted);
+}
+
+.route-shell {
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+.route-grid {
+  margin: 0 auto;
+  width: min(1100px, 100%);
+}
+
+.route-tag {
+  display: inline-flex;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  padding: 0.3rem 0.9rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.floating-panel {
+  animation: drift 7s ease-in-out infinite;
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 rgba(244, 114, 182, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(244, 114, 182, 0.4);
+  }
+}
+
+@keyframes ticker {
+  from {
+    transform: translateX(0%);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}

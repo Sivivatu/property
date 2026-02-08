@@ -1,0 +1,25 @@
+# dependencies
+node_modules/
+
+# local install cache
+.bun-cache/
+.tmp/
+
+# next
+.next/
+out/
+
+# coverage and reports
+coverage/
+playwright-report/
+test-results/
+
+# env
+.env*
+!.env.example
+
+# convex local state
+.convex/
+
+# misc
+.DS_Store

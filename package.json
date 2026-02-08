@@ -1,0 +1,37 @@
+{
+  "name": "uk-property-pulse",
+  "private": true,
+  "packageManager": "bun@1.2.1",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n web,convex -c cyan,magenta \"bun run dev:web\" \"bun run dev:convex\"",
+    "dev:web": "bun run --cwd apps/web dev",
+    "dev:convex": "bunx convex dev --env-file .env.local",
+    "dev:convex:no-sentry": "CI=1 bunx convex dev --env-file .env.local",
+    "build:web": "bun run --cwd apps/web build",
+    "e2e:serve": "bun run build:web && bun run --cwd apps/web start -- --port 3000",
+    "lint": "bun run --cwd apps/web lint",
+    "typecheck": "bunx tsc --pretty false --noEmit -p apps/web/tsconfig.json && bunx tsc --pretty false --noEmit -p convex/tsconfig.json && bunx tsc --pretty false --noEmit -p tests/tsconfig.json",
+    "test": "bun run test:unit && bun run test:e2e",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "coverage": "vitest run --coverage",
+    "convex:codegen": "bunx convex codegen"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "@playwright/test": "^1.51.1",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.2.0",
+    "@testing-library/user-event": "^14.6.1",
+    "@vitest/coverage-v8": "^3.2.4",
+    "concurrently": "^9.1.2",
+    "convex": "^1.20.0",
+    "jsdom": "^26.0.0",
+    "typescript": "^5.8.2",
+    "vitest": "^3.2.4"
+  }
+}
