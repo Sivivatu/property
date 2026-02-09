@@ -100,7 +100,7 @@ Required environment variables:
 - `SENTRY_PROJECT`
 - `SENTRY_ENVIRONMENT`
 
-Use `.env.example` as template. Never commit secrets.
+Use `/.env.example` and `apps/web/.env.example` as templates. Never commit secrets.
 
 ## Infra Baseline
 - Authentication: Clerk with public marketing and protected `/app` + `/api/app/*` surfaces.

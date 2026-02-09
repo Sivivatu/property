@@ -110,3 +110,4 @@ Use this file for specific errors, root causes, fixes, and chronological change 
 ### 2026-02-09
 - Split guidance and logs: kept reusable rules in `AGENTS.md` and moved dated incidents/session history into `agent-logs.md`.
 - Updated error-handling and end-of-session workflow to log detailed incidents in `agent-logs.md` and only promote reusable learnings into `AGENTS.md`.
+- Added `apps/web/.env.example` for Next.js runtime requirements and clarified root `/.env.example` ownership for root scripts vs app-level variables.
